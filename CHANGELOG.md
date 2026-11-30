@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/playbro-tech/game-proto/compare/v0.6.0...v0.7.0) (2026-11-30)
+
+
+### Features
+
+* added replay issuer ([6966ed9](https://github.com/playbro-tech/game-proto/commit/6966ed9402db21784c3779bb029f31a32e76f1a3))
+* added replay issuer ([e40c9d0](https://github.com/playbro-tech/game-proto/commit/e40c9d085cceb07422f5139fc84c564b8985e473))
+
 ## [0.6.0](https://github.com/playbro-tech/game-proto/compare/v0.5.6...v0.6.0) (2026-11-18)
 
 
