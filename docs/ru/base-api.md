@@ -3,7 +3,7 @@
 Канонический источник: [English](../en/base-api.md).
 
 `api.base.v1` определяет тела запросов и ответов команд сессии. Здесь нет
-сервиса, маршрутов, HTTP-методов, WebSocket framing, request ID, статуса ответа
+сервиса, маршрутов, HTTP-методов, WebSocket framing, статуса ответа
 или сообщения ошибки. Их определяет транспорт отдельно. HTTP-аннотации
 [GameService](game-service.md) не назначают этим сообщениям endpoints.
 
@@ -18,11 +18,12 @@
 | `play` | 4 | `PlayRequest` → `PlayResponse` | Выполнение действия |
 | `ready` | 5 | Отдельной пары сообщений нет | Только значение enum |
 | `gift_mode` | 6 | `GiftModeRequest` → `GiftModeResponse` | Выбор режима гифтов/баланса |
+| `replay_link` | 7 | `ReplayIssuerRequest` → `ReplayIssuerResponse` | Запрос URL повтора |
 
 Схема не проверяет значение команды внутри конкретного запроса. Из значения
 enum нельзя выводить наличие `ReadyRequest`, DTO ошибки или успешного поведения
 сервера. Номера полей и точные типы приведены в
-[справочнике схем](schema-reference.md).
+[схеме сессии](schema/session.md) и [схеме повтора раунда](schema/replay.md).
 
 ## Login и start
 
@@ -30,6 +31,7 @@ enum нельзя выводить наличие `ReadyRequest`, DTO ошибк
 `LoginResponse` содержит `user`, `sign_key` и `gift_spin`. В ответе нет
 `session_id`: способ получения session ID принадлежит транспортной интеграции.
 Данные подписи должны оставаться приватными; схема не определяет алгоритм подписи.
+В обоих сообщениях есть необязательное [поле `replay`](schema/replay.md).
 
 `StartRequest` содержит `command`, `game_name`, `session_id`, `sign_key` и
 optional-строку `mode`. `StartResponse` содержит `user`, `context` и `settings`.
@@ -46,7 +48,8 @@ optional-строку `mode`. `StartResponse` содержит `user`, `context`
 
 `PlayRequest` содержит `command`, `action`, `session_id`, `sign_key`, boolean
 `gift_spin`, boolean `quick_spin` и `int32` `set_denominator`.
-`PlayResponse` содержит `user` и `context`.
+`PlayResponse` содержит `user` и `context`. В обоих сообщениях
+есть необязательное [поле `replay`](schema/replay.md).
 
 `Action` содержит строку `name` и сообщение `ActionParams`. Все шесть
 параметров имеют явное presence:

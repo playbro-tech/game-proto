@@ -3,8 +3,8 @@
 Human translation: [Русский](../ru/base-api.md).
 
 `api.base.v1` defines request/response bodies for session commands. It declares
-no service, route, HTTP method, WebSocket framing, request ID, response status or
-error message. The transport must define those separately. The
+no service, route, HTTP method, WebSocket framing, response status or error
+message. The transport defines those separately. The
 [GameService](game-service.md) HTTP annotations do not assign endpoints to these
 messages.
 
@@ -19,11 +19,12 @@ messages.
 | `play` | 4 | `PlayRequest` → `PlayResponse` | Execute an action |
 | `ready` | 5 | No dedicated message pair | Enum value only |
 | `gift_mode` | 6 | `GiftModeRequest` → `GiftModeResponse` | Select gift/balance mode |
+| `replay_link` | 7 | `ReplayIssuerRequest` → `ReplayIssuerResponse` | Request a replay URL |
 
 The schema does not enforce the command value inside a particular request.
 Do not invent a `ReadyRequest`, error DTO or successful server behavior from an
 enum value. Field numbers and exact types are in the
-[schema reference](schema-reference.md).
+[session schema](schema/session.md) and [round replay schema](schema/replay.md).
 
 ## Login and start
 
@@ -31,6 +32,7 @@ enum value. Field numbers and exact types are in the
 `LoginResponse` contains `user`, `sign_key` and `gift_spin`. The response has no
 `session_id` field: how the client obtains a session ID belongs to the transport
 integration. Keep signing material private; the schema defines no signing algorithm.
+Both messages have an optional [`replay` field](schema/replay.md).
 
 `StartRequest` contains `command`, `game_name`, `session_id`, `sign_key` and an
 optional string `mode`. `StartResponse` contains `user`, `context` and `settings`.
@@ -46,7 +48,8 @@ from the presence of a bonus or promotional offer.
 
 `PlayRequest` contains `command`, `action`, `session_id`, `sign_key`, the boolean
 `gift_spin`, the boolean `quick_spin` and the `int32` `set_denominator`.
-`PlayResponse` contains `user` and `context`.
+`PlayResponse` contains `user` and `context`. Both messages have an optional
+[`replay` field](schema/replay.md).
 
 `Action` has a string `name` and an `ActionParams` message. All six parameters
 have explicit presence:

@@ -87,8 +87,8 @@ instead of reusing them. A binary-compatible edit can still change JSON names,
 TypeScript property names, oneof cases or application behavior; review all used
 representations and installed consumer versions.
 
-Maintain matching English/Russian pages and update the
-[schema reference](schema-reference.md) against all project-owned descriptors,
+Maintain matching English/Russian pages. Update the relevant pages of the
+[schema reference](schema-reference.md) and its index links against all project-owned descriptors,
 including message fields, numbers, optional/oneof state, deprecations, enum values
 and RPC signatures. Do not include imported Google types as project-owned API.
 Keep current contracts here; put a version transition in a separate migration
