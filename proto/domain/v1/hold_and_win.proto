@@ -84,6 +84,9 @@ message Booster {
 
   // Affected cells and the amount each carries after the booster.
   repeated BoosterTarget targets = 3;
+
+  // Board cell of the booster symbol, set when the booster lands as a symbol.
+  optional common.v1.OrthogonalPosition position = 4;
 }
 
 // BoosterTarget is one cell affected by a booster.
@@ -93,4 +96,7 @@ message BoosterTarget {
 
   // Amount the cell carries after the booster, in the smallest currency unit.
   int64 value = 2;
+
+  // Amount the booster added to the cell, in the smallest currency unit.
+  optional int64 add = 3;
 }
