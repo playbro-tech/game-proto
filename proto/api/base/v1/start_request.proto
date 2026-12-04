@@ -3,6 +3,7 @@ syntax = "proto3";
 package api.base.v1;
 
 import "common/v1/command_type.proto";
+import "common/v1/replay.proto";
 
 // API request for starting a game session
 message StartRequest {
@@ -20,4 +21,7 @@ message StartRequest {
 
   // mode specifies the mode of the game session, which can be used to determine the rules or settings for the session.
   optional string mode = 5;
+
+  // replay specifies whether replay can be initiated with needed options. 
+  optional common.v1.ReplayRound replay = 6;
 }
