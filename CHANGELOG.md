@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0](https://github.com/playbro-tech/game-proto/compare/v0.7.0...v0.8.0) (2026-12-04)
+
+
+### Features
+
+* added replay field for the start request ([8cc726c](https://github.com/playbro-tech/game-proto/commit/8cc726c9f5c24e75fad421420f58646d72c8d814))
+* added replay field for the start request ([0e24e11](https://github.com/playbro-tech/game-proto/commit/0e24e1184eca00f55a55e075cc16629bd7222fe0))
+
 ## [0.7.0](https://github.com/playbro-tech/game-proto/compare/v0.6.0...v0.7.0) (2026-11-30)
 
 
