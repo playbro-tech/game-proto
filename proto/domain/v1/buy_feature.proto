@@ -14,6 +14,9 @@ message BuyFeatureData {
 
   // type it may vary in different games depending on the documentation.
   optional BuyFeatureType type = 3;
+
+  // Buy feature that Mystery Buy resolved to, set only for Mystery Buy.
+  optional BuyFeatureType selected_type = 4;
 }
 
 enum BuyFeatureType {
