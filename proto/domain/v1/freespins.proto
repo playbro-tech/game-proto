@@ -7,6 +7,7 @@ import "common/v1/feature_modifier.proto";
 import "common/v1/max_win.proto";
 import "common/v1/multiplier.proto";
 import "common/v1/windata.proto";
+import "domain/v1/board.proto";
 import "domain/v1/cascade.proto";
 import "domain/v1/screen_result.proto";
 
@@ -71,4 +72,7 @@ message Freespins {
   // screen_result contains the current state of the game board, including the layout of symbols on the reels and any winning combinations or scatter symbols that have appeared.
   // This field provides the frontend with all necessary information to render the game screen accurately, including the positions of symbols, winning lines, and any special features triggered by scatter symbols.
   optional domain.v1.ScreenResult screen_result = 15;
+
+  // Additional numeric layers of the free spin, see domain.v1.BoardType.
+  repeated domain.v1.Board boards = 16;
 }

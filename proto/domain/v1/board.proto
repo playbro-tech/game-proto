@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package domain.v1;
+
+import "common/v1/value_list.proto";
+
+// BoardType tells what the numbers of a domain.v1.Board mean.
+// Each value names the game that uses it.
+enum BoardType {
+  BOARD_TYPE_UNKNOWN_UNSPECIFIED = 0;
+
+  // Coin amounts on the main board in the smallest currency unit, zero for cells without a coin. Sunlock Maya.
+  BOARD_TYPE_MONEY_VALUES = 1;
+
+  // Coin values on the main board in bet_per_line, zero for cells without a coin. Sunlock Maya.
+  BOARD_TYPE_MONEY_MULTIPLIERS = 2;
+
+  // Freespins carried by freespin symbols on the main board, zero for cells without one. Sunlock Maya.
+  BOARD_TYPE_FREESPIN_SYMBOL_VALUES = 3;
+
+  // Symbol ids of the pyramid over the reels, levels bottom up with 5, 4, 3 and 1 cells. 0 is an empty cell, 100 is a locked cell. Sunlock Maya.
+  BOARD_TYPE_PYRAMID_SYMBOLS = 4;
+
+  // Coin amounts in the pyramid in the smallest currency unit, including coins of Money Drop. Sunlock Maya.
+  BOARD_TYPE_PYRAMID_MONEY_VALUES = 5;
+
+  // Coin values in the pyramid in bet_per_line, including coins of Money Drop. Sunlock Maya.
+  BOARD_TYPE_PYRAMID_MONEY_MULTIPLIERS = 6;
+
+  // Freespins carried by freespin symbols in the pyramid. Sunlock Maya.
+  BOARD_TYPE_PYRAMID_FREESPIN_SYMBOL_VALUES = 7;
+}
+
+// Board is an additional numeric layer of a spin: values behind symbols or an extra area outside the main reels.
+// Its meaning is defined by type.
+message Board {
+  // What the numbers mean.
+  BoardType type = 1;
+
+  // Outer list is reels from left for the main board, or levels bottom up for an extra area.
+  // Inner lists may differ in length.
+  repeated common.v1.ValueList values = 2;
+}
