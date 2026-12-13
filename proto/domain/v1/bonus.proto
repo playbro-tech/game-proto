@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package domain.v1;
 
+import "common/v1/event.proto";
 import "common/v1/max_win.proto";
 import "common/v1/multiplier.proto";
 import "domain/v1/hold_and_win.proto";
@@ -61,4 +62,10 @@ message Bonus {
 
   // Multipliers granted for completing rows or the whole board; their sum is in global_multiplier.
   repeated domain.v1.AdditionalMultiplier additional_multipliers = 18;
+
+  // Events of the current bonus spin, in the order they happened.
+  repeated common.v1.Event events = 19;
+
+  // Boosters that fired on the current bonus spin, in the order they fired.
+  repeated domain.v1.Booster boosters = 20;
 }
