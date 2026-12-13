@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package api.base.v1;
+
+// API response for replay_link action
+message ReplayIssuerResponse {
+  // replay_url is an url needed for user to be opened.
+  string replay_url = 1;
+}

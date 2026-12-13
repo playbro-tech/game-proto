@@ -1,6 +1,6 @@
 {
 	"name": "@playbro-tech/game-proto",
-	"version": "0.5.6",
+	"version": "0.8.0",
 	"type": "module",
 	"files": [
 		"/dist"
@@ -22,7 +22,7 @@
 		"docs:build": "redocly build-docs -o ./dist/docs/index.html",
 		"docs:preview": "pnpm docs:build && open ./dist/docs/index.html",
 		"lint": "pnpm proto:lint",
-		"test": "pnpm proto:lint",
+		"test": "pnpm proto:generate && tsx --test tests/*.test.ts && pnpm proto:lint",
 		"build": "pnpm proto:build"
 	},
 	"devDependencies": {
