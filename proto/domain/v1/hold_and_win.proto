@@ -20,7 +20,7 @@ enum BoosterType {
   BOOSTER_TYPE_REROLL = 3;
 }
 
-// MoneySymbol is one money cell of a hold&win board.
+// MoneySymbol is one money symbol on the board.
 message MoneySymbol {
   // Board coordinate of the money symbol.
   common.v1.OrthogonalPosition position = 1;

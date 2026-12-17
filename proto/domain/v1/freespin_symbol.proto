@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package domain.v1;
+
+import "common/v1/orthogonal_position.proto";
+
+// FreespinSymbol is one symbol on the main board that carries a number of free spins.
+message FreespinSymbol {
+  // Board coordinate of the symbol.
+  common.v1.OrthogonalPosition position = 1;
+
+  // Free spins carried by the symbol.
+  int32 freespins = 2;
+}

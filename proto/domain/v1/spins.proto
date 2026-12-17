@@ -8,8 +8,8 @@ import "common/v1/max_win.proto";
 import "common/v1/multiplier.proto";
 import "common/v1/value_list.proto";
 import "common/v1/windata.proto";
-import "domain/v1/board.proto";
 import "domain/v1/cascade.proto";
+import "domain/v1/freespin_symbol.proto";
 import "domain/v1/hold_and_win.proto";
 import "domain/v1/screen_result.proto";
 
@@ -66,6 +66,9 @@ message Spins {
   // Events contains all the information about the unique game events of a particular game that affect the user's gameplay.
   repeated common.v1.Event events = 14;
 
-  // Additional numeric layers of the spin, see domain.v1.BoardType.
-  repeated domain.v1.Board boards = 15;
+  // Money symbols on the main board with their amounts.
+  repeated domain.v1.MoneySymbol moneys = 15;
+
+  // Symbols on the main board that carry free spins.
+  repeated domain.v1.FreespinSymbol freespin_symbols = 16;
 }
