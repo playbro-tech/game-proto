@@ -31,6 +31,12 @@ enum EventType {
 
   // EVENT_TYPE_RANDOM_MULTIPLIER gives you a random multiplier that can be applied to any situation in the game.
   EVENT_TYPE_RANDOM_MULTIPLIER = 7;
+
+  // EVENT_TYPE_UNLOCK opens closed board cells, the opened cells are in unlocked_cells.
+  EVENT_TYPE_UNLOCK = 8;
+
+  // EVENT_TYPE_JACKPOT awards a jackpot, name is the jackpot and value its size in base bets.
+  EVENT_TYPE_JACKPOT = 9;
 }
 
 // An event is a structure of a game event.
