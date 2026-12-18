@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package domain.v1;
+
+// Pyramid is an extra area over the reels, its levels are unlocked from the bottom up during free spins.
+message Pyramid {
+  // Levels from the bottom up.
+  repeated PyramidLevel levels = 1;
+}
+
+// PyramidLevel is one horizontal row of the pyramid.
+message PyramidLevel {
+  // Locks left on the level, zero when the level is unlocked.
+  int32 locks = 1;
+
+  // Cells from left to right.
+  repeated PyramidCell cells = 2;
+}
+
+// PyramidCell is one cell of the pyramid.
+message PyramidCell {
+  // Symbol id, including the ids of empty and locked cells from the game rules.
+  uint32 symbol = 1;
+
+  // Money amount in the smallest currency unit, set only for a money symbol.
+  optional int64 value = 2;
+
+  // Free spins carried by the symbol, set only for a freespin symbol.
+  optional int32 freespins = 3;
+}

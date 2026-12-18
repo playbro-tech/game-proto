@@ -8,6 +8,9 @@ import "common/v1/max_win.proto";
 import "common/v1/multiplier.proto";
 import "common/v1/windata.proto";
 import "domain/v1/cascade.proto";
+import "domain/v1/freespin_symbol.proto";
+import "domain/v1/hold_and_win.proto";
+import "domain/v1/pyramid.proto";
 import "domain/v1/screen_result.proto";
 
 // Freespins contains the complete context of the free spins bonus game,
@@ -71,4 +74,13 @@ message Freespins {
   // screen_result contains the current state of the game board, including the layout of symbols on the reels and any winning combinations or scatter symbols that have appeared.
   // This field provides the frontend with all necessary information to render the game screen accurately, including the positions of symbols, winning lines, and any special features triggered by scatter symbols.
   optional domain.v1.ScreenResult screen_result = 15;
+
+  // Money symbols on the main board with their amounts.
+  repeated domain.v1.MoneySymbol moneys = 16;
+
+  // Symbols on the main board that carry free spins.
+  repeated domain.v1.FreespinSymbol freespin_symbols = 17;
+
+  // Extra area over the reels.
+  optional domain.v1.Pyramid pyramid = 18;
 }
